@@ -1,0 +1,41 @@
+# Proyecto de Integración de Webhooks y Operaciones Bancarias
+
+Este proyecto implementa un servicio backend en **Node.js + Express** que maneja autenticación, inicio de operaciones y recepción de webhooks.  
+Incluye **middleware de autenticación**, **limitación de peticiones (rate limiting con Redis)** y controladores para manejar operaciones financieras.
+
+## 🚀 Características principales
+- **Autenticación JWT** (`/auth/login`)
+- **Inicio de operaciones** (`/operations/initiate`)
+- **Recepción de webhooks** (`/webhook`)
+- **Rate limiting** con Redis para proteger endpoints críticos
+- **Middlewares** reutilizables para autenticación y control de solicitudes
+
+---
+
+## 📂 Endpoints principales
+
+| Método | Ruta                  | Autenticación | Rate Limit | Descripción |
+|--------|-----------------------|---------------|------------|-------------|
+| POST   | `/auth/login`         | ❌            | ❌         | Genera un token JWT |
+| POST   | `/operations/initiate`| ✅            | ✅         | Inicia una nueva operación |
+| POST   | `/webhook`            | ✅            | ✅         | Recibe notificaciones vía webhook |
+
+---
+
+## ⚙️ Variables de entorno
+
+El proyecto requiere las siguientes variables en un archivo `.env` en la raíz:
+
+PORT=3000
+JWT_SECRET=clave_super_secreta
+JWT_EXPIRATION=1h
+REDIS_URL=redis://localhost:6379
+
+## 🗄️ Instalación y ejecución
+```bash
+npm install
+docker run --name redis-server -p 6379:6379 -d redis
+npm run dev
+```
+
+
